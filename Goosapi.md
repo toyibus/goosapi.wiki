@@ -9,7 +9,7 @@ _PHP APIs/Services_
 
     $api = new goosapi();
 
-    // http://localhost/goosapi/me/echo/13/toy?a=1
+    // /me/echo/13/toy?a=1
     $api->get("/me/echo/:id/:name", function($api, $id, $name) {
 
         $api->response()->submit([
@@ -19,10 +19,10 @@ _PHP APIs/Services_
     });
 
 
-    // http://localhost/goosapi/show/13/test?a=1
-    $api->get("show/:id/:title", "\Goosapi\Dumb\Post");
+    // echo/13/test?a=1
+    $api->get("show/echo/:id/:title", "\Goosapi\Dumb\Post");
 
-    // http://localhost/goosapi/post/50?a=1
+    // /post/50?a=1
     $api->get("list/post/:id", "\Goosapi\Dumb\Post");
 
     $api->group("/v1", function($api) {

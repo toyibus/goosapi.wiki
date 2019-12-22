@@ -5,7 +5,7 @@ _PHP APIs/Services_
 ***
 
 ## Example Routing
-    /* Routing Example */
+    /* Example Routing */
 
     $api = new goosapi();
 
@@ -38,7 +38,19 @@ _PHP APIs/Services_
 ## Routing dump
     $api->routing()->dump();
 
-## Create Credential Provider 
+## ApiController 
+    class Post extends ApiController 
+    {
+        public function onLoad(goosapi $api, $credentail)
+        {
+        }
+  
+        public function list()
+        {
+        }
+    } 
+
+## Credential Provider 
 use Goosapi\goosapi;
 
     class AuthCredentialProvider extends CredentialProvider
@@ -60,17 +72,8 @@ use Goosapi\goosapi;
 
     // Using Credential Provider with routing 
     $credentialProvider = new AuthCredentialProvider();
-    $api->get("list/post/:id", "\Goosapi\Dumb\Post");
+    $api->get("list/post/:id", "\Goosapi\Dumb\Post", $credentialProvider);
 
-    // Using ApiController for retrieve credential data
-    class Post extends ApiController 
-    {
-        public function onLoad(goosapi $api, $credentail)
-        {
-        }
-  
-        public function list()
-        {
-        }
-    } 
+    
+    
 

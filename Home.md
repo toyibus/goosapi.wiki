@@ -1,2 +1,2 @@
-**Installation **
-composer require goosapi/goosapi
+# **Installation**
+**composer** require goosapi/goosapi

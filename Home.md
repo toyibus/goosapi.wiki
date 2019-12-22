@@ -3,7 +3,7 @@
 
 ***
 
-# **Example Routing**
+## Example Routing
     /* Routing Example */
 
     $api = new goosapi();
@@ -33,3 +33,43 @@
             "list/:id/name" => "GET", // (list)/post/:id/name
         ]);  
     });
+
+## Routing dump
+    $api->routing()->dump();
+
+## Create Credential Provider 
+use Goosapi\goosapi;
+
+    class AuthCredentialProvider extends CredentialProvider
+    {
+        public function verify(goosapi $api)
+        {  
+           
+            $this->setCredential("user_id", "999999");   
+    
+            $database = [
+                "connection_string" => "mysql:dbname={DatabaseName};host=127.0.0.1",
+                "username"          => "{username}",
+                "password"          => "{password}"
+            ];
+        
+            $this->setCredential("database", $database);
+        }
+    }
+
+    // Using Credential Provider with routing 
+    $credentialProvider = new AuthCredentialProvider();
+    $api->get("list/post/:id", "\Goosapi\Dumb\Post");
+
+    // Using ApiController for retrieve credential data
+    class Post extends ApiController 
+    {
+        public function onLoad(goosapi $api, $credentail)
+        {
+        }
+  
+        public function list()
+        {
+        }
+    } 
+

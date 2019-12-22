@@ -1,8 +1,11 @@
 # **Installation**
 **composer** require goosapi/goosapi
 
+***
+
 # **Example Routing**
 /* Routing Example */
+$api = new goosapi();
 
 // http://localhost/goosapi/me/echo/13/toy?a=1
 $api->get("/me/echo/:id/:name", function($api, $id, $name) {  

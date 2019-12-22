@@ -51,13 +51,14 @@ _PHP APIs/Services_
     } 
 
 ## Credential Provider 
-use Goosapi\goosapi;
+    use Goosapi\goosapi;
 
     class AuthCredentialProvider extends CredentialProvider
     {
         public function verify(goosapi $api)
         {  
-           
+            // TODO: verify here !! 
+
             $this->setCredential("user_id", "999999");   
     
             $database = [
